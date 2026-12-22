@@ -82,13 +82,13 @@ h2{font-size:clamp(32px,3.4vw,46px)}
 
 <!-- HEM -->
 <style>
-.hem{position:relative;display:flex;align-items:flex-end;height:100vh;height:100svh;min-height:520px;max-height:1100px;padding:0 var(--kant) clamp(56px,11vh,120px);overflow:hidden;background:var(--mork);color:#fff}
+.hem{position:relative;display:flex;align-items:center;height:100vh;height:100svh;min-height:520px;max-height:1100px;padding:96px var(--kant) 72px;overflow:hidden;background:var(--mork);color:#fff}
 .hem img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hem::after{content:"";position:absolute;inset:0;background:linear-gradient(#161616b3,transparent 24%),linear-gradient(90deg,#161616e6,#16161699 30%,transparent 62%)}
+.hem::after{content:"";position:absolute;inset:0;background:linear-gradient(#161616b3,transparent 24%),linear-gradient(90deg,#161616ed,#161616a6 32%,transparent 60%)}
 .hem .in{position:relative;z-index:1;width:100%;margin:0 auto}
 .hem h1{font-size:clamp(52px,6vw,88px)}
-.hem p{margin-top:12px;font-size:clamp(18px,1.4vw,21px);color:#e6e6e4}
-@media(max-width:800px) and (orientation:portrait){.hem img{height:76%}.hem::after{background:linear-gradient(#161616b3,transparent 24%),linear-gradient(transparent 44%,var(--mork) 76%)}}
+.hem p{margin-top:16px;font-size:clamp(18px,1.5vw,22px);color:#e6e6e4}
+@media(max-width:800px) and (orientation:portrait){.hem{align-items:flex-end;padding-bottom:clamp(56px,11vh,120px)}.hem img{height:76%}.hem::after{background:linear-gradient(#161616b3,transparent 24%),linear-gradient(transparent 44%,var(--mork) 76%)}}
 </style>
 <section class="hem" id="hem">
   <picture>
