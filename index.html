@@ -84,7 +84,7 @@ h2{font-size:clamp(32px,3.4vw,46px)}
 <style>
 .hem{position:relative;display:flex;align-items:flex-end;height:100vh;height:100svh;min-height:520px;max-height:1100px;padding:0 var(--kant) clamp(56px,11vh,120px);overflow:hidden;background:var(--mork);color:#fff}
 .hem img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hem::after{content:"";position:absolute;inset:0;background:linear-gradient(#161616b3,transparent 26%),linear-gradient(90deg,#161616f0,#161616b8 34%,#16161640 72%,#16161626)}
+.hem::after{content:"";position:absolute;inset:0;background:linear-gradient(#161616b3,transparent 24%),linear-gradient(90deg,#161616e6,#16161699 30%,transparent 62%)}
 .hem .in{position:relative;z-index:1;width:100%;margin:0 auto}
 .hem h1{font-size:clamp(52px,6vw,88px)}
 .hem p{margin-top:12px;font-size:clamp(18px,1.4vw,21px);color:#e6e6e4}
@@ -93,7 +93,7 @@ h2{font-size:clamp(32px,3.4vw,46px)}
 <section class="hem" id="hem">
   <picture>
     <source media="(max-width:800px) and (orientation:portrait)" srcset="bilder/hem-mobil.webp">
-    <img src="bilder/hem.webp" width="2200" height="1237" alt="" fetchpriority="high">
+    <img src="bilder/hem.webp" srcset="bilder/hem.webp 2200w, bilder/hem-stor.webp 3530w" sizes="max(100vw, 178vh)" width="2200" height="1237" alt="" fetchpriority="high">
   </picture>
   <div class="in">
     <h1>GitarrFix</h1>
