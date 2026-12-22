@@ -47,6 +47,8 @@ h2{font-size:clamp(32px,3.4vw,46px)}
 <style>
 .topp{position:fixed;inset:0 0 auto;z-index:20;padding:20px var(--kant);color:#fff;transition:background .3s,padding .3s}
 .topp .in{display:flex;align-items:center;justify-content:space-between}
+.topp a img{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.topp.fast a img,.topp:has(.oppen) a img{opacity:1;visibility:visible}
 .topp.fast{background:var(--mork);padding-block:10px}
 .topp img{width:auto;height:44px}
 .topp.fast img{height:38px}
@@ -82,13 +84,18 @@ h2{font-size:clamp(32px,3.4vw,46px)}
 
 <!-- HEM -->
 <style>
-.hem{position:relative;display:flex;align-items:center;height:100vh;height:100svh;min-height:520px;max-height:1100px;padding:96px var(--kant) 72px;overflow:hidden;background:var(--mork);color:#fff}
-.hem img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hem::after{content:"";position:absolute;inset:0;background:linear-gradient(#161616b3,transparent 24%),linear-gradient(90deg,#161616ed,#161616a6 32%,transparent 60%)}
-.hem .in{position:relative;z-index:1;width:100%;margin:0 auto}
-.hem h1{font-size:clamp(52px,6vw,88px)}
-.hem p{margin-top:16px;font-size:clamp(18px,1.5vw,22px);color:#e6e6e4}
-@media(max-width:800px) and (orientation:portrait){.hem{align-items:flex-end;padding-bottom:clamp(56px,11vh,120px)}.hem img{height:76%}.hem::after{background:linear-gradient(#161616b3,transparent 24%),linear-gradient(transparent 44%,var(--mork) 76%)}}
+.hem{position:relative;height:100vh;height:100svh;min-height:520px;max-height:1100px;padding:30px var(--kant);overflow:hidden;background:var(--mork);color:#fff}
+.hem picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hem::after{content:"";position:absolute;inset:0;background:linear-gradient(#161616b3,transparent 24%),radial-gradient(75% 95% at 0 0,#161616f2 30%,#161616a6 60%,transparent)}
+.hem .in{position:relative;z-index:1}
+.hem h1 img{width:clamp(300px,31vw,460px);height:auto}
+.hem p{margin:18px 0 0 clamp(15px,1.55vw,23px);font-size:clamp(18px,1.6vw,24px);color:#f1f1ef}
+@media(max-width:800px){
+  .hem{padding-top:20px}
+  .hem h1 img{width:min(66vw,340px)}
+  .hem p{margin:12px 0 0 min(3.3vw,17px);font-size:17px}
+  .hem::after{background:linear-gradient(#161616eb 12%,#161616b3 26%,transparent 50%)}
+}
 </style>
 <section class="hem" id="hem">
   <picture>
@@ -96,7 +103,7 @@ h2{font-size:clamp(32px,3.4vw,46px)}
     <img src="bilder/hem.webp" srcset="bilder/hem.webp 2200w, bilder/hem-stor.webp 3530w" sizes="max(100vw, 178vh)" width="2200" height="1237" alt="" fetchpriority="high">
   </picture>
   <div class="in">
-    <h1>GitarrFix</h1>
+    <h1><img src="bilder/logo.png" width="960" height="267" alt="GitarrFix"></h1>
     <p>Service och reparation av gitarr och bas</p>
   </div>
 </section>
@@ -329,10 +336,11 @@ knapp.onclick=()=>oppna(!meny.classList.contains('oppen'));
 mlankar.forEach(a=>a.addEventListener('click',()=>oppna(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&meny.classList.contains('oppen')){oppna(false);knapp.focus()}});
 matchMedia('(min-width:801px)').addEventListener('change',()=>oppna(false));
+const grans=$('.hem .in');
 const delar=['hem','galleri','pris','om','kontakt'].map(i=>document.getElementById(i));
 function folj(){
   const h=innerHeight, y=scrollY;
-  topp.classList.toggle('fast',y>h*.6);
+  topp.classList.toggle('fast',y>grans.offsetTop+grans.offsetHeight-40);
   let nu=0; delar.forEach((d,i)=>{if(d.getBoundingClientRect().top<h*.4)nu=i});
   if(y+h>=document.documentElement.scrollHeight-4)nu=delar.length-1;
   mlankar.forEach((a,i)=>i===nu?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
