@@ -20,6 +20,13 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Gitarrfix","description":"Service och reparation av gitarr och bas","url":"https://gitarrfix.se/","image":"https://gitarrfix.se/bilder/delning.jpg","logo":"https://gitarrfix.se/bilder/logo.png","telephone":"+46707495037","email":"rickardmorlin@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Uddevalla","addressCountry":"SE"},"sameAs":["https://www.facebook.com/p/Gitarrfix-100063680943373/"]}
 </script>
+<script>
+/* skärmhöjden låses på mobilen: annars ändrar gitarren storlek när adressfältet göms vid scroll */
+(()=>{let b=0;const las=()=>{
+  if(!innerHeight||(innerWidth===b&&matchMedia('(pointer:coarse)').matches))return;
+  b=innerWidth;document.documentElement.style.setProperty('--vh',innerHeight/100+'px')};
+las();addEventListener('resize',las)})();
+</script>
 <style>
 @font-face{font-family:"Instrument Sans";src:url(typsnitt/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 /* loggan som tecken: följer textfärgen även när webbläsaren gör sidan mörk */
@@ -51,13 +58,13 @@ h2{font-size:clamp(36px,4.2vw,64px)}
 .menyknapp{display:none}
 
 /* start: gitarren ligger tvärs över skärmen */
-.hem{position:relative;height:100vh;height:100svh;min-height:620px;max-height:1240px;overflow:hidden;background:var(--sand)}
-.hem h1{position:relative;z-index:1;padding:clamp(112px,18svh,200px) var(--kant) 0;font-size:min(5.6vw,11svh);max-width:none}
+.hem{position:relative;height:100vh;height:calc(var(--vh,1svh)*100);min-height:620px;max-height:1240px;overflow:hidden;background:var(--sand)}
+.hem h1{position:relative;z-index:1;padding:clamp(112px,calc(var(--vh,1svh)*18),200px) var(--kant) 0;font-size:min(5.6vw,calc(var(--vh,1svh)*11));max-width:none}
 .hem h1 span{display:block}
-.gitarr{--b:min(112vw,184svh);position:absolute;right:max(-7vw,-12svh);bottom:max(-13svh,calc(5svh + 100px - var(--b)*.16));width:var(--b);animation:glid 1.3s cubic-bezier(.16,1,.3,1) both}
+.gitarr{--b:min(112vw,calc(var(--vh,1svh)*184));position:absolute;right:max(-7vw,calc(var(--vh,1svh)*-12));bottom:max(calc(var(--vh,1svh)*-13),calc(calc(var(--vh,1svh)*5) + 100px - var(--b)*.16));width:var(--b);animation:glid 1.3s cubic-bezier(.16,1,.3,1) both}
 .gitarr img{width:100%;height:auto}
 @keyframes glid{from{transform:translateX(38%)}}
-.uppg{position:absolute;z-index:2;left:var(--kant);bottom:clamp(28px,5svh,56px);display:grid;grid-template-columns:auto auto;gap:4px 20px;font-size:16px;line-height:1.65}
+.uppg{position:absolute;z-index:2;left:var(--kant);bottom:clamp(28px,calc(var(--vh,1svh)*5),56px);display:grid;grid-template-columns:auto auto;gap:4px 20px;font-size:16px;line-height:1.65}
 .uppg dt{color:var(--dampad)}
 .uppg dd{font-weight:500;color:var(--mork)}
 .uppg a,.mer a{text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-thickness .2s}
@@ -71,7 +78,7 @@ h2{font-size:clamp(36px,4.2vw,64px)}
 .lista button{display:block;width:100%;padding:17px 0;border:0;border-bottom:1px solid var(--linje);background:none;color:var(--dampad);font:400 clamp(17px,1.35vw,20px)/1.35 "Instrument Sans",system-ui,sans-serif;text-align:left;cursor:pointer;transition:color .2s,padding .3s cubic-bezier(.16,1,.3,1)}
 .lista button:hover{color:var(--mork)}
 .lista button[aria-selected=true]{color:var(--mork);font-weight:500;box-shadow:inset 0 -1px var(--mork)}
-.duo{position:relative;height:min(82svh,820px);min-height:520px}
+.duo{position:relative;height:min(calc(var(--vh,1svh)*82),820px);min-height:520px}
 .duo figure{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
 .duo figure.vald{opacity:1;visibility:visible}
 .duo figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -98,7 +105,7 @@ h2{font-size:clamp(36px,4.2vw,64px)}
 .pris li>span:nth-child(2){flex:none;font-weight:500;font-variant-numeric:tabular-nums}
 
 /* om mig */
-.om img{width:100%;height:min(92svh,56vw);min-height:460px;object-fit:cover;object-position:50% 14%}
+.om img{width:100%;height:min(calc(var(--vh,1svh)*92),56vw);min-height:460px;object-fit:cover;object-position:50% 14%}
 .om-text{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px clamp(32px,6vw,112px);padding:clamp(56px,7vw,112px) var(--kant) var(--luft)}
 .om-text p{max-width:30em;font-size:clamp(18px,1.4vw,21px);line-height:1.6;text-wrap:pretty}
 .om-text p+p{margin-top:1em}
@@ -155,9 +162,9 @@ h2{font-size:clamp(36px,4.2vw,64px)}
 /* stående skärm: närbild på kroppen, halsen löper ut till vänster */
 @media(orientation:portrait) and (max-width:1100px){
   .hem h1 span{display:inline}
-  .hem h1{padding-top:clamp(88px,13svh,150px);font-size:min(11.2vw,8svh)}
-  .gitarr{--b:min(245vw,112svh);right:max(-30vw,-14svh);bottom:clamp(80px,11svh,120px)}
-  .uppg{bottom:clamp(18px,3.4svh,40px);gap:2px 16px}
+  .hem h1{padding-top:clamp(88px,calc(var(--vh,1svh)*13),150px);font-size:min(11.2vw,calc(var(--vh,1svh)*8))}
+  .gitarr{--b:min(245vw,calc(var(--vh,1svh)*112));right:max(-30vw,calc(var(--vh,1svh)*-14));bottom:clamp(80px,calc(var(--vh,1svh)*11),120px)}
+  .uppg{bottom:clamp(18px,calc(var(--vh,1svh)*3.4),40px);gap:2px 16px}
 }
 @media(max-width:760px) and (orientation:portrait){
   .hem{max-height:900px;min-height:540px}
@@ -190,7 +197,7 @@ h2{font-size:clamp(36px,4.2vw,64px)}
 <!-- HEM -->
 <section class="hem" id="hem">
   <h1><span>Service och reparation</span> <span>av gitarr och bas</span></h1>
-  <div class="gitarr"><img src="bilder/gitarr-svaj-2000.webp" srcset="bilder/gitarr-svaj-1200.webp 1200w, bilder/gitarr-svaj-2000.webp 2000w, bilder/gitarr-svaj-3200.webp 3200w" sizes="(max-width:760px) and (orientation:portrait) min(245vw,112vh), min(112vw,184vh)" width="3608" height="1504" alt="" fetchpriority="high"></div>
+  <div class="gitarr"><img src="bilder/gitarr-svaj-2000.webp" srcset="bilder/gitarr-svaj-1200.webp 1200w, bilder/gitarr-svaj-2000.webp 2000w, bilder/gitarr-svaj-3200.webp 3200w" sizes="(max-width:760px) and (orientation:portrait) 225vw, min(112vw,184vh)" width="3608" height="1504" alt="" fetchpriority="high"></div>
   <dl class="uppg">
     <dt>Telefon:</dt><dd><a href="tel:+46707495037">070-749 50 37</a></dd>
     <dt>Email:</dt><dd><a href="mailto:rickardmorlin@gmail.com">rickardmorlin@gmail.com</a></dd>
