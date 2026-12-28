@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gitarrfix – Service och reparation</title>
 <meta name="description" content="Reparation och service av gitarr och bas i Uddevalla. Jag hjälper dig med allt från strängbyte och intonering till mer omfattande arbeten.">
-<meta name="theme-color" content="#161616">
+<meta name="theme-color" content="#e9e5de">
 <link rel="canonical" href="https://gitarrfix.se/">
 <link rel="icon" type="image/png" href="bilder/ikon.png">
 <link rel="apple-touch-icon" href="bilder/ikon.png">
@@ -16,64 +16,164 @@
 <meta property="og:description" content="Reparation och service av gitarr och bas i Uddevalla. Jag hjälper dig med allt från strängbyte och intonering till mer omfattande arbeten.">
 <meta property="og:image" content="https://gitarrfix.se/bilder/delning.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="font" type="font/woff2" href="typsnitt/marcellus.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="typsnitt/instrument-sans.woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Gitarrfix","description":"Service och reparation av gitarr och bas","url":"https://gitarrfix.se/","image":"https://gitarrfix.se/bilder/delning.jpg","logo":"https://gitarrfix.se/bilder/logo.png","telephone":"+46707495037","email":"rickardmorlin@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Uddevalla","addressCountry":"SE"},"sameAs":["https://www.facebook.com/p/Gitarrfix-100063680943373/"]}
 </script>
 <style>
-@font-face{font-family:Marcellus;src:url(typsnitt/marcellus.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(typsnitt/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{
-  --mork:#161616; --ljus:#fff; --gra:#f4f4f3; --linje:#dcdcda;
-  --text:#1b1b1b; --dampad:#5e5e5c; --massing:#c6a85b; /* samma guldton som på gamla sidan */
-  --kant:max(6vw,20px); --luft:clamp(72px,8vw,128px);
-  --rubrik:Marcellus,Optima,"Gill Sans",sans-serif;
+--mork:#2b2521; --sand:#e9e5de; --vit:#fff; --text:#241d18; --dampad:#6a6058; --linje:#d8d2c9; --linje2:#c4bcb0; --massing:#a88a5c;
+  --kant:clamp(20px,5vw,88px); --luft:clamp(80px,10vw,168px);
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{background:var(--ljus);color:var(--text);font:400 17px/1.65 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{background:var(--vit);color:var(--text);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
-.in{max-width:1200px;margin:auto}
-h1,h2{font-family:var(--rubrik);font-weight:400;line-height:1.1;text-wrap:balance}
-h2{font-size:clamp(32px,3.4vw,46px)}
-:focus-visible{outline:2px solid var(--massing);outline-offset:4px}
+h1,h2{color:var(--mork);font-weight:500;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(36px,4.2vw,64px)}
+:focus-visible{outline:3px solid var(--massing);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* sidhuvud */
+.topp{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;height:88px;padding:0 var(--kant);color:var(--mork);transition:height .3s,background .3s,box-shadow .3s}
+.topp.fast{height:68px;background:var(--vit);box-shadow:0 1px var(--linje)}
+.logga{display:block;height:52px;aspect-ratio:960/267;background:var(--mork);-webkit-mask:url(bilder/logo.png) 0 0/100% 100% no-repeat;mask:url(bilder/logo.png) 0 0/100% 100% no-repeat;transition:height .3s}
+.fast .logga{height:42px}
+.logga,.menyknapp{position:relative;z-index:2}
+.meny{display:flex;align-items:center;gap:clamp(18px,2.2vw,36px);font-size:16px;font-weight:500}
+.meny a{padding:10px 0;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1px no-repeat;transition:background-size .25s}
+.meny a:hover,.meny a[aria-current]{background-size:100% 1px}
+.menyknapp{display:none}
+
+/* start: gitarren ligger tvärs över skärmen */
+.hem{position:relative;height:100vh;height:100svh;min-height:620px;max-height:1240px;overflow:hidden;background:var(--sand)}
+.hem h1{position:relative;z-index:1;padding:clamp(112px,18svh,200px) var(--kant) 0;font-size:min(5.6vw,11svh);max-width:none}
+.hem h1 span{display:block}
+.gitarr{--b:min(112vw,184svh);position:absolute;right:max(-7vw,-12svh);bottom:max(-13svh,calc(5svh + 100px - var(--b)*.16));width:var(--b);animation:glid 1.3s cubic-bezier(.16,1,.3,1) both}
+.gitarr img{width:100%;height:auto}
+@keyframes glid{from{transform:translateX(38%)}}
+.uppg{position:absolute;z-index:2;left:var(--kant);bottom:clamp(28px,5svh,56px);display:grid;grid-template-columns:auto auto;gap:4px 20px;font-size:16px;line-height:1.65}
+.uppg dt{color:var(--dampad)}
+.uppg dd{font-weight:500;color:var(--mork)}
+.uppg a,.mer a{text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-thickness .2s}
+.uppg a:hover,.mer a:hover{text-decoration-thickness:2px}
+
+/* galleri: namnen till vänster väljer bild till höger */
+.galleri{padding:var(--luft) var(--kant)}
+.scen{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,112px)}
+.val{display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.lista{border-top:1px solid var(--linje)}
+.lista button{display:block;width:100%;padding:17px 0;border:0;border-bottom:1px solid var(--linje);background:none;color:var(--dampad);font:400 clamp(17px,1.35vw,20px)/1.35 "Instrument Sans",system-ui,sans-serif;text-align:left;cursor:pointer;transition:color .2s,padding .3s cubic-bezier(.16,1,.3,1)}
+.lista button:hover{color:var(--mork)}
+.lista button[aria-selected=true]{color:var(--mork);font-weight:500;box-shadow:inset 0 -1px var(--mork)}
+.duo{position:relative;height:min(82svh,820px);min-height:520px}
+.duo figure{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.duo figure.vald{opacity:1;visibility:visible}
+.duo figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bild{position:relative;height:100%;overflow:hidden;background:var(--sand)}
+.bild a{position:absolute;inset:0;display:block;cursor:zoom-in}
+.bild a:focus-visible{outline-offset:-6px}
+.bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tva a{display:grid;grid-template-rows:1fr 1fr;gap:4px;background:#fff}
+.tva a>div{position:relative;overflow:hidden}
+.jamfor{--p:50}
+.jamfor img+img{clip-path:inset(0 0 0 calc(var(--p)*1%))}
+.reglage{position:absolute;top:0;bottom:0;left:calc(var(--p)*1%);width:56px;margin-left:-28px;cursor:ew-resize;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.reglage::before{content:"";position:absolute;inset:0 auto 0 50%;width:2px;margin-left:-1px;background:#fff}
+.reglage svg{position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px;padding:11px;border-radius:50%;background:#fff;color:var(--mork)}
+.reglage:focus-visible{outline:0}.reglage:focus-visible svg{outline:3px solid #fff;outline-offset:2px}
+
+/* prisexempel */
+.pris{padding:var(--luft) var(--kant);background:#f3f1ec}
+.pris-topp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px clamp(32px,6vw,112px);align-items:end}
+.pris-topp p{max-width:44em;font-size:16px;text-wrap:pretty;color:var(--dampad)}
+.pris ul{list-style:none;columns:2;column-gap:clamp(32px,6vw,112px);margin-top:clamp(44px,5vw,84px)}
+.pris li{display:flex;justify-content:space-between;align-items:baseline;gap:28px;padding:18px 0;border-top:1px solid var(--linje);break-inside:avoid;font-size:clamp(17px,1.25vw,19px);line-height:1.4}
+.pris small{display:block;margin-top:5px;font-size:16px;line-height:1.45;color:var(--dampad);max-width:30em}
+.pris li>span:nth-child(2){flex:none;font-weight:500;font-variant-numeric:tabular-nums}
+
+/* om mig */
+.om img{width:100%;height:min(92svh,56vw);min-height:460px;object-fit:cover;object-position:50% 14%}
+.om-text{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px clamp(32px,6vw,112px);padding:clamp(56px,7vw,112px) var(--kant) var(--luft)}
+.om-text p{max-width:30em;font-size:clamp(18px,1.4vw,21px);line-height:1.6;text-wrap:pretty}
+.om-text p+p{margin-top:1em}
+
+/* kontakt */
+.kontakt{padding:var(--luft) var(--kant) clamp(56px,7vw,112px);background:var(--sand)}
+.kontakt .intro{margin-top:24px;font-size:clamp(18px,1.4vw,21px);line-height:1.55}
+.kontakt dl{margin-top:clamp(44px,6vw,96px)}
+.kontakt dl>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,9fr);gap:0 24px;align-items:baseline;padding:clamp(14px,1.6vw,24px) 0;border-top:1px solid var(--linje2)}
+.kontakt dt{color:var(--dampad)}
+.kontakt dd{font-size:clamp(22px,2.6vw,38px);font-weight:500;letter-spacing:-.02em;line-height:1.2;color:var(--mork);overflow-wrap:anywhere}
+.kontakt dd a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s cubic-bezier(.16,1,.3,1)}
+.kontakt dd a:hover{background-size:100% 1px}
+.fot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 32px;padding:20px var(--kant) 28px;background:var(--sand);color:var(--dampad);font-size:16px}
+.fot div{display:flex;gap:28px}
+.fot a{padding:10px 0;text-decoration:none}
+.fot a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* stor bild */
+.ljus{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:#1c1b1a;color:#fff;padding:0}
+.ljus[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.ljus::backdrop{background:none}
+.ljus .duk{display:grid;place-items:center;padding:72px clamp(12px,8vw,120px) 12px;touch-action:pan-y pinch-zoom}
+.ljus img{max-width:100%;max-height:calc(100dvh - 164px);object-fit:contain;animation:in .3s}
+@keyframes in{from{opacity:0}}
+.ljus p{padding:12px 80px 32px;text-align:center;font-size:18px}
+.ljus button{position:absolute;display:grid;place-content:center;width:52px;height:52px;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer;transition:background .2s}
+.ljus button:hover{background:#ffffff26}
+.stang{top:14px;right:16px}.bak{left:16px;top:50%;margin-top:-26px}.fram{right:16px;top:50%;margin-top:-26px}
+
+@media(max-width:900px){
+  .scen,.pris-topp,.om-text{grid-template-columns:minmax(0,1fr)}
+  .lista{display:none}
+  .duo{height:auto;min-height:0;display:grid;gap:40px}
+  .duo figure{position:static;opacity:1;visibility:visible}
+  .duo figcaption{position:static;width:auto;height:auto;clip-path:none;margin-top:12px;font-weight:500;color:var(--mork)}
+  .bild{height:auto;aspect-ratio:4/5;margin-inline:calc(var(--kant)*-1)}
+  .tva{aspect-ratio:1/1}
+  .val{gap:28px}
+  .pris ul{columns:1}
+  .bak,.fram{top:auto;bottom:14px;margin:0}.ljus .duk{padding-inline:0}
+}
+@media(max-width:760px){
+  html{scroll-padding-top:64px}
+  .topp,.topp.fast{height:72px}
+  .topp .logga{height:46px}
+  .menyknapp{display:block;min-width:48px;height:48px;border:0;background:none;color:inherit;font:500 17px/1 "Instrument Sans",system-ui,sans-serif;text-align:right;cursor:pointer}
+  .meny{position:fixed;inset:0;height:100dvh;flex-direction:column;align-items:flex-start;gap:0;padding:112px var(--kant) 40px;background:var(--sand);font-size:32px;font-weight:500;letter-spacing:-.025em;line-height:1.2;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+  .meny.oppen{visibility:visible;opacity:1}
+  .topp:has(.oppen){background:none;box-shadow:none}
+  .kontakt dl>div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .kontakt dd{font-size:clamp(21px,6vw,34px)}
+}
+/* stående skärm: närbild på kroppen, halsen löper ut till vänster */
+@media(orientation:portrait) and (max-width:1100px){
+  .hem h1 span{display:inline}
+  .hem h1{padding-top:clamp(88px,13svh,150px);font-size:min(11.2vw,8svh)}
+  .gitarr{--b:min(245vw,112svh);right:max(-30vw,-14svh);bottom:clamp(80px,11svh,120px)}
+  .uppg{bottom:clamp(18px,3.4svh,40px);gap:2px 16px}
+}
+@media(max-width:760px) and (orientation:portrait){
+  .hem{max-height:900px;min-height:540px}
+  .uppg{font-size:16px}
+  .om img{height:auto;aspect-ratio:4/5;min-height:0}
+}
+@media(orientation:landscape) and (max-height:619px){
+  .gitarr{--b:min(112vw,1000px);bottom:-40px;right:-7vw}
+  .hem h1{font-size:min(6vw,60px);padding-top:100px}
+}
+.mer{margin-top:clamp(32px,3.4vw,56px)}
+.mer a{font-weight:500;color:var(--mork)}
 </style>
 </head>
 <body>
 
-<!-- SIDHUVUD -->
-<style>
-.topp{position:fixed;inset:0 0 auto;z-index:20;padding:20px var(--kant);color:#fff;transition:background .3s,padding .3s}
-.topp .in{display:flex;align-items:center;justify-content:space-between}
-.topp a img{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
-.topp.fast a img,.topp:has(.oppen) a img{opacity:1;visibility:visible}
-/* högst upp ligger menyn i höjd med den stora loggan */
-.topp:not(.fast) .in{height:127px}
-.topp.fast{background:var(--mork);padding-block:10px}
-.topp img{width:auto;height:44px}
-.topp.fast img{height:38px}
-.meny{display:flex;gap:clamp(20px,2.6vw,38px)}
-.meny a{padding:10px 0;text-decoration:none;font-size:16px;transition:color .2s}
-.meny a:hover,.meny a[aria-current]{color:var(--massing)}
-.menyknapp{display:none}
-@media(max-width:800px){
-  .topp{padding-block:12px}
-  .topp:not(.fast) .in{height:64px}
-  .topp img{height:38px;position:relative;z-index:2}
-  .menyknapp{display:grid;place-content:center;gap:7px;width:48px;height:48px;margin-right:-12px;background:none;border:0;color:#fff;position:relative;z-index:2;cursor:pointer}
-  .menyknapp i{display:block;width:24px;height:1.5px;background:currentColor;transition:transform .3s}
-  .menyknapp[aria-expanded=true] i:first-child{transform:translateY(4.25px) rotate(45deg)}
-  .menyknapp[aria-expanded=true] i:last-child{transform:translateY(-4.25px) rotate(-45deg)}
-  .meny{position:fixed;inset:0;height:100dvh;flex-direction:column;gap:0;padding:96px var(--kant) 40px;background:var(--mork);visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
-  .meny.oppen{visibility:visible;opacity:1}
-  .meny a{font-size:21px;padding:16px 0;border-bottom:1px solid #333}
-}
-</style>
-<header class="topp"><div class="in">
-  <a href="#" aria-label="Gitarrfix"><img src="bilder/logo.png" width="960" height="267" alt="Gitarrfix logotyp"></a>
-  <button class="menyknapp" aria-label="Meny" aria-expanded="false" aria-controls="meny"><i></i><i></i></button>
+<header class="topp">
+  <a class="logga" href="#" aria-label="Gitarrfix"></a>
+  <button class="menyknapp" aria-expanded="false" aria-controls="meny">Meny</button>
   <nav class="meny" id="meny">
     <a href="#">Hem</a>
     <a href="#galleri">Galleri</a>
@@ -81,88 +181,30 @@ h2{font-size:clamp(32px,3.4vw,46px)}
     <a href="#om">Om mig</a>
     <a href="#kontakt">Kontakt</a>
   </nav>
-</div></header>
+</header>
 
 <main>
-
 <!-- HEM -->
-<style>
-.hem{position:relative;display:flex;flex-direction:column;height:100vh;height:100svh;min-height:560px;max-height:1100px;overflow:hidden;background:var(--mork);color:#fff}
-/* bilden: långsam rörelse och varmt lampljus */
-.bg{position:absolute;inset:0;overflow:hidden}
-.bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform-origin:68% 55%;animation:zoom 22s ease-out both}
-.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(48% 60% at 70% 42%,#ffc26a2e,transparent 70%),linear-gradient(#161616a6,transparent 22%),radial-gradient(78% 110% at 0 12%,#161616f5 28%,#161616ab 58%,transparent)}
-@keyframes zoom{from{transform:scale(1.09)}to{transform:scale(1)}}
-@keyframes skriv{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-@keyframes upp{from{opacity:0;transform:translateY(12px)}}
-.hem-text{position:relative;z-index:1;padding:20px var(--kant) 0}
-.hem h1 img{width:auto;height:92px;animation:skriv 1.5s .15s cubic-bezier(.6,0,.2,1) both}
-.hem-text p{margin-top:10px;font-size:18px;line-height:1.4;animation:upp .8s .9s both}
-/* kontaktraden längst ner */
-.rad{position:relative;z-index:1;margin-top:auto;padding:0 var(--kant);background:#161616e6;border-top:1px solid #c6a85b80;animation:upp .8s 1.3s both}
-.rad .in{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px 40px;padding:22px 0}
-.rad .in>*{display:grid;grid-template-columns:24px 1fr;column-gap:14px;align-items:center;text-decoration:none;transition:color .2s}
-.rad a:hover{color:var(--massing)}
-.rad svg{grid-row:span 2;color:var(--massing)}
-.rad small{font-size:14px;line-height:1.3;color:#b9b9b6}
-.rad b{font-weight:600;line-height:1.35;overflow-wrap:anywhere}
-@media(max-width:800px){
-  .bg::after{background:radial-gradient(70% 40% at 65% 55%,#ffc26a29,transparent),linear-gradient(#161616f0 14%,#161616b8 34%,transparent 56%)}
-  .hem-text{padding-top:12px}
-  .hem h1 img{height:64px}
-  .hem-text p{margin-top:7px;font-size:15px}
-  .rad .in{grid-template-columns:minmax(0,1fr);gap:13px;padding:18px 0}
-}
-</style>
 <section class="hem" id="hem">
-  <picture class="bg">
-    <source media="(max-width:800px) and (orientation:portrait)" srcset="bilder/start-mobil.webp">
-    <img src="bilder/start.webp" srcset="bilder/start.webp 2200w, bilder/start-stor.webp 3530w" sizes="max(100vw, 178vh)" width="2200" height="1237" alt="" fetchpriority="high">
-  </picture>
-  <div class="hem-text">
-    <div class="in">
-      <h1><img src="bilder/logo.png" width="960" height="267" alt="GitarrFix"></h1>
-      <p>Service och reparation av gitarr och bas</p>
-    </div>
-  </div>
-  <div class="rad">
-    <div class="in">
-      <a href="tel:+46707495037"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><small>Telefon:</small><b>070-749 50 37</b></a>
-      <a href="mailto:rickardmorlin@gmail.com"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><small>Email:</small><b>rickardmorlin@gmail.com</b></a>
-      <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></svg><small>Plats:</small><b>Uddevalla</b></div>
-    </div>
-  </div>
+  <h1><span>Service och reparation</span> <span>av gitarr och bas</span></h1>
+  <div class="gitarr"><img src="bilder/gitarr-2000.webp" srcset="bilder/gitarr-1200.webp 1200w, bilder/gitarr-2000.webp 2000w, bilder/gitarr-3200.webp 3200w" sizes="(max-width:760px) and (orientation:portrait) min(245vw,112vh), min(112vw,184vh)" width="3608" height="1504" alt="" fetchpriority="high"></div>
+  <dl class="uppg">
+    <dt>Telefon:</dt><dd><a href="tel:+46707495037">070-749 50 37</a></dd>
+    <dt>Email:</dt><dd><a href="mailto:rickardmorlin@gmail.com">rickardmorlin@gmail.com</a></dd>
+    <dt>Plats:</dt><dd>Uddevalla</dd>
+  </dl>
 </section>
 
 <!-- GALLERI: klass "jamfor" = före/efter med dragreglage -->
-<style>
-.galleri{padding:var(--luft) var(--kant)}
-.rutnat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,3.2vw,44px) clamp(16px,2vw,24px);margin-top:clamp(28px,3.4vw,48px)}
-.bild{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--gra)}
-.bild a{position:absolute;inset:0;display:block;cursor:zoom-in}
-.bild a:focus-visible{outline-offset:-4px}
-.bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
-@media(hover:hover){.bild:not(.jamfor):hover img{opacity:.9}}
-.tva a{display:grid;grid-template-rows:1fr 1fr;gap:3px;background:#fff}
-.tva a>div{position:relative;overflow:hidden}
-.jamfor{--p:50}
-.jamfor img+img{clip-path:inset(0 0 0 calc(var(--p)*1%))}
-.reglage{position:absolute;top:0;bottom:0;left:calc(var(--p)*1%);width:48px;margin-left:-24px;cursor:ew-resize;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
-.reglage::before{content:"";position:absolute;inset:0 auto 0 50%;width:2px;margin-left:-1px;background:#fff}
-.reglage svg{position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px;padding:9px;border-radius:50%;background:#fff;color:var(--text)}
-.reglage:focus-visible{outline:0}.reglage:focus-visible svg{outline:2px solid var(--massing);outline-offset:2px}
-figcaption{margin-top:12px;font-size:16px;line-height:1.45;color:var(--dampad)}
-.mer{margin-top:clamp(36px,4vw,56px)}
-.mer a,.kontakt a{text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--massing);transition:color .2s}
-.mer a{font-weight:600}
-.mer a:hover{color:#80682a}
-@media(max-width:1000px){.rutnat{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.rutnat{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section class="galleri" id="galleri">
-  <div class="in">
-    <h2>Galleri</h2>
-    <div class="rutnat">
+  <div class="scen">
+    <div class="val">
+      <h2>Galleri</h2>
+      <div>
+        <div class="lista" role="tablist" aria-label="Galleri" aria-orientation="vertical"></div>
+      </div>
+    </div>
+    <div class="duo">
       <figure>
         <div class="bild jamfor" data-start="72"><a href="bilder/levin.webp"><img src="bilder/levin-fore.webp" loading="lazy" alt="" style="object-position:50% 72%"><img src="bilder/levin-efter.webp" loading="lazy" alt="" style="object-position:50% 72%"></a></div>
         <figcaption>Gammal Levin lagas. Före och efter</figcaption>
@@ -188,29 +230,18 @@ figcaption{margin-top:12px;font-size:16px;line-height:1.45;color:var(--dampad)}
         <figcaption>Bandslip av strata</figcaption>
       </figure>
     </div>
-    <p class="mer">Se fler projekt och resultat på <a href="https://www.facebook.com/p/Gitarrfix-100063680943373/" target="_blank" rel="noopener">Facebook</a></p>
   </div>
+  <p class="mer">Se fler projekt och resultat på <a href="https://www.facebook.com/p/Gitarrfix-100063680943373/" target="_blank" rel="noopener">Facebook</a></p>
 </section>
 
 <!-- PRISEXEMPEL -->
-<style>
-.pris{background:var(--gra);padding:var(--luft) var(--kant)}
-.pris .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:36px clamp(36px,6vw,96px);align-items:start}
-.pris-info{margin-top:20px;color:var(--dampad);font-size:16px}
-.pris ul{list-style:none;border-top:1px solid var(--linje)}
-.pris li{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:17px 0;border-bottom:1px solid var(--linje)}
-.pris small{display:block;margin-top:3px;font-size:15px;line-height:1.5;color:var(--dampad);max-width:32em}
-.pris li>span:nth-child(2){flex:none;font-weight:600;font-variant-numeric:tabular-nums}
-@media(max-width:800px){.pris .in{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section class="pris" id="pris">
-  <div class="in">
-    <div class="pris-topp">
-      <h2>Prisexempel</h2>
-      <p class="pris-info">Inklusive moms och exklusive material.<br>
-      OBS! Priserna är ca-priser och kan variera beroende på hur omfattande arbetet är.</p>
-    </div>
-    <ul>
+  <div class="pris-topp">
+    <h2>Prisexempel</h2>
+    <p>Inklusive moms och exklusive material.<br>
+    OBS! Priserna är ca-priser och kan variera beroende på hur omfattande arbetet är.</p>
+  </div>
+  <ul>
       <li><span>Strängbyte</span><span>400 kr</span></li>
       <li><span>Tillverkning bensadel</span><span>1100 kr</span></li>
       <li><span>Rengöring av greppbräda</span><span>500 kr</span></li>
@@ -222,92 +253,42 @@ figcaption{margin-top:12px;font-size:16px;line-height:1.45;color:var(--dampad)}
       <li><span>Ombandning <small>Rostfritt +1000 kr</small></span><span>3000 kr</span></li>
       <li><span>Ombandning av gitarr med binding <small>Rostfritt +1000 kr</small></span><span>4000 kr</span></li>
     </ul>
-  </div>
 </section>
 
 <!-- OM MIG -->
-<style>
-.om{padding:var(--luft) var(--kant)}
-.om .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,96px);align-items:center}
-.om img{width:100%;height:auto;aspect-ratio:1/1.1;object-fit:cover}
-.om h2{margin-bottom:24px}
-.om p{max-width:34em}
-.om p+p{margin-top:1.1em}
-@media(max-width:800px){.om .in{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="om" id="om"><div class="in">
-  <img src="bilder/verkstad.webp" srcset="bilder/verkstad-liten.webp 760w, bilder/verkstad.webp 1400w" sizes="(max-width:800px) 100vw, 560px" width="1400" height="1644" loading="lazy" alt="Gitarrtekniker">
+<section class="om" id="om">
+  <picture>
+    <source media="(max-width:760px) and (orientation:portrait)" srcset="bilder/verkstad-mobil.webp" width="1100" height="1375">
+    <img src="bilder/verkstad-bred.webp" srcset="bilder/verkstad-bred-liten.webp 1400w, bilder/verkstad-bred.webp 2800w" sizes="100vw" width="2800" height="2100" loading="lazy" alt="Gitarrtekniker">
+  </picture>
   <div class="om-text">
     <h2>Om mig</h2>
-    <p>Jag gör underhåll och reparationer på din akustiska gitarr, elgitarr eller elbas. Jag hjälper till med både enklare service och mer omfattande arbeten när det behövs.</p>
-    <p>Oavsett om det handlar om att få spelkänslan rätt, åtgärda slitage eller ge instrumentet en ordentlig genomgång ser jag till att det fungerar som det ska. Hör av dig om du vill boka tid eller få ditt instrument servat.</p>
+    <div>
+      <p>Jag gör underhåll och reparationer på din akustiska gitarr, elgitarr eller elbas. Jag hjälper till med både enklare service och mer omfattande arbeten när det behövs.</p>
+      <p>Oavsett om det handlar om att få spelkänslan rätt, åtgärda slitage eller ge instrumentet en ordentlig genomgång ser jag till att det fungerar som det ska. Hör av dig om du vill boka tid eller få ditt instrument servat.</p>
+    </div>
   </div>
-</div></section>
+</section>
 
 <!-- KONTAKT -->
-<style>
-.kontakt{background:var(--mork);color:#fff;padding:var(--luft) var(--kant)}
-.kontakt .intro{margin-top:16px;color:#c9c9c6}
-.kontakt dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:clamp(36px,4vw,56px);padding-top:28px;border-top:1px solid #3a3a3a}
-.kontakt dt{font-size:15px;font-weight:400;color:#a9a9a6}
-.kontakt dd{margin-top:4px;font-size:clamp(18px,1.5vw,21px);overflow-wrap:anywhere}
-.kontakt dd a{display:inline-block;padding:4px 0}
-.kontakt a:hover{color:var(--massing)}
-@media(max-width:800px){.kontakt dl{grid-template-columns:minmax(0,1fr)}}
-.fot{background:var(--mork);color:#a9a9a6;padding:0 var(--kant) 28px;font-size:15px}
-.fot .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;align-items:center;padding-top:24px;border-top:1px solid #3a3a3a}
-.fot .in div{display:flex;gap:28px}
-.fot a{padding:10px 0;text-decoration:none}
-.fot a:hover{color:#fff}
-</style>
 <section class="kontakt" id="kontakt">
-  <div class="in">
-    <h2>Kontakt</h2>
-    <p class="intro">Har du frågor eller vill boka service? Hör av dig.</p>
-    <dl>
-      <div><dt>Email:</dt><dd><a href="mailto:rickardmorlin@gmail.com">rickardmorlin@gmail.com</a></dd></div>
-      <div><dt>Telefon:</dt><dd><a href="tel:+46707495037">070-749 50 37</a></dd></div>
-      <div><dt>Plats:</dt><dd>Uddevalla</dd></div>
-    </dl>
-  </div>
+  <h2>Kontakt</h2>
+  <p class="intro">Har du frågor eller vill boka service? Hör av dig.</p>
+  <dl>
+    <div><dt>Telefon:</dt><dd><a href="tel:+46707495037">070-749 50 37</a></dd></div>
+    <div><dt>Email:</dt><dd><a href="mailto:rickardmorlin@gmail.com">rickardmorlin@gmail.com</a></dd></div>
+    <div><dt>Plats:</dt><dd>Uddevalla</dd></div>
+  </dl>
 </section>
 </main>
 
 <footer class="fot">
-  <div class="in">
-    <p>&copy; 2026 Gitarrfix. Alla rättigheter förbehållna.</p>
-    <div>
-      <a href="#">Integritetspolicy</a>
-      <a href="#">Cookies</a>
-    </div>
+  <p>&copy; 2026 Gitarrfix. Alla rättigheter förbehållna.</p>
+  <div>
+    <a href="#">Integritetspolicy</a>
+    <a href="#">Cookies</a>
   </div>
 </footer>
-
-<!-- SNABBKNAPPAR (mobil): ring och mejla -->
-<style>
-.snabb{display:none}
-@media(max-width:800px){
-  .snabb{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;display:grid;gap:10px;transition:transform .3s,opacity .3s,visibility .3s}
-  .snabb.dold{transform:translateY(20px);opacity:0;visibility:hidden}
-  .snabb a{display:grid;place-content:center;width:52px;height:52px;border-radius:50%;background:var(--mork);color:#fff;border:1px solid #444}
-  .snabb a:active{scale:.94}
-}
-.ljus{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:#161616f7;color:#fff;padding:0}
-.ljus[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
-.ljus::backdrop{background:none}
-.ljus .duk{display:grid;place-items:center;padding:72px clamp(12px,8vw,120px) 12px;touch-action:pan-y pinch-zoom}
-.ljus img{max-width:100%;max-height:calc(100dvh - 164px);object-fit:contain;animation:in .3s}
-@keyframes in{from{opacity:0}}
-.ljus p{padding:12px 80px 32px;text-align:center;font-size:18px}
-.ljus button{position:absolute;display:grid;place-content:center;width:52px;height:52px;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer;transition:background .2s}
-.ljus button:hover{background:#333}
-.stang{top:14px;right:16px}.bak{left:16px;top:50%;margin-top:-26px}.fram{right:16px;top:50%;margin-top:-26px}
-@media(max-width:800px){.ljus .duk{padding-inline:0}.bak,.fram{top:auto!important;bottom:14px;margin:0}}
-</style>
-<div class="snabb dold">
-  <a href="tel:+46707495037" aria-label="Telefon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>
-  <a href="mailto:rickardmorlin@gmail.com" aria-label="Email"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></a>
-</div>
 
 <dialog class="ljus" aria-label="Galleri">
   <div class="duk"><img alt=""></div>
@@ -355,22 +336,42 @@ duk.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx
 duk.addEventListener('click',e=>{if(e.target===duk&&!svept)dlg.close()});
 stor.draggable=false;
 
-/* ---------- Meny, sidhuvud och snabbknappar ---------- */
-const topp=$('.topp'), knapp=$('.menyknapp'), meny=$('.meny'), mlankar=$$('a',meny), snabb=$('.snabb');
-const oppna=v=>{meny.classList.toggle('oppen',v);knapp.setAttribute('aria-expanded',v);document.documentElement.style.overflow=v?'hidden':''};
+/* ---------- Galleri: välj projekt i listan ---------- */
+const lista=$('.lista'), figurer=$$('.duo figure');
+const flikar=figurer.map((f,i)=>{
+  const b=document.createElement('button');
+  b.type='button';b.id='flik'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls','projekt'+i);
+  b.textContent=$('figcaption',f).textContent;f.id='projekt'+i;
+  b.onclick=()=>valj(i);lista.append(b);return b;
+});
+function valj(i){
+  figurer.forEach((f,n)=>f.classList.toggle('vald',n===i));
+  flikar.forEach((b,n)=>{b.setAttribute('aria-selected',n===i);b.tabIndex=n===i?0:-1});
+}
+valj(0);
+lista.addEventListener('keydown',e=>{
+  const d={ArrowDown:1,ArrowUp:-1}[e.key];if(!d)return;
+  e.preventDefault();const n=(flikar.indexOf(document.activeElement)+d+flikar.length)%flikar.length;valj(n);flikar[n].focus();
+});
+/* bläddrar man i stor bild följer listan med */
+dlg.addEventListener('close',()=>valj(nr));
+/* hämta bilderna i galleriet när det närmar sig */
+new IntersectionObserver((s,o)=>{if(s[0].isIntersecting){$$('.duo img').forEach(b=>b.loading='eager');o.disconnect()}},{rootMargin:'600px'}).observe($('.galleri'));
+
+/* ---------- Meny och sidhuvud ---------- */
+const topp=$('.topp'), knapp=$('.menyknapp'), meny=$('.meny'), mlankar=$$('a',meny);
+const oppna=v=>{meny.classList.toggle('oppen',v);knapp.setAttribute('aria-expanded',v);knapp.textContent=v?'Stäng':'Meny';document.documentElement.style.overflow=v?'hidden':''};
 knapp.onclick=()=>oppna(!meny.classList.contains('oppen'));
 mlankar.forEach(a=>a.addEventListener('click',()=>oppna(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&meny.classList.contains('oppen')){oppna(false);knapp.focus()}});
-matchMedia('(min-width:801px)').addEventListener('change',()=>oppna(false));
-const grans=$('.hem h1');
+matchMedia('(min-width:761px)').addEventListener('change',()=>oppna(false));
 const delar=['hem','galleri','pris','om','kontakt'].map(i=>document.getElementById(i));
 function folj(){
   const h=innerHeight, y=scrollY;
-  topp.classList.toggle('fast',y>grans.offsetHeight-20);
+  topp.classList.toggle('fast',y>40);
   let nu=0; delar.forEach((d,i)=>{if(d.getBoundingClientRect().top<h*.4)nu=i});
   if(y+h>=document.documentElement.scrollHeight-4)nu=delar.length-1;
   mlankar.forEach((a,i)=>i===nu?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
-  snabb.classList.toggle('dold',y<h*.6||delar[4].getBoundingClientRect().top<h*.75);
 }
 addEventListener('scroll',folj,{passive:true});addEventListener('resize',folj);folj();
 }
