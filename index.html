@@ -22,6 +22,8 @@
 </script>
 <style>
 @font-face{font-family:"Instrument Sans";src:url(typsnitt/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* loggan som tecken: följer textfärgen även när webbläsaren gör sidan mörk */
+@font-face{font-family:"Gitarrfix Logo";src:url(data:font/woff2;base64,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) format("woff2")}
 :root{
 --mork:#2b2521; --sand:#e9e5de; --vit:#fff; --text:#241d18; --dampad:#6a6058; --linje:#d8d2c9; --linje2:#c4bcb0; --massing:#a88a5c;
   --kant:clamp(20px,5vw,88px); --luft:clamp(80px,10vw,168px);
@@ -39,12 +41,13 @@ h2{font-size:clamp(36px,4.2vw,64px)}
 /* sidhuvud */
 .topp{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;height:88px;padding:0 var(--kant);color:var(--mork);transition:height .3s,background .3s,box-shadow .3s}
 .topp.fast{height:68px;background:var(--vit);box-shadow:0 1px var(--linje)}
-.logga{display:block;height:52px;aspect-ratio:960/267;background:var(--mork);-webkit-mask:url(bilder/logo.png) 0 0/100% 100% no-repeat;mask:url(bilder/logo.png) 0 0/100% 100% no-repeat;transition:height .3s}
-.fast .logga{height:42px}
+.logga{display:block;font:400 52px/1 "Gitarrfix Logo";color:var(--mork);text-decoration:none;white-space:nowrap;-webkit-font-smoothing:antialiased;transition:font-size .3s}
+.logga span{display:block}
+.fast .logga{font-size:42px}
 .logga,.menyknapp{position:relative;z-index:2}
 .meny{display:flex;align-items:center;gap:clamp(18px,2.2vw,36px);font-size:16px;font-weight:500}
-.meny a{padding:10px 0;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1px no-repeat;transition:background-size .25s}
-.meny a:hover,.meny a[aria-current]{background-size:100% 1px}
+.meny a{padding:10px 0;text-decoration:underline 1px transparent;text-underline-offset:9px;text-decoration-skip-ink:none;transition:text-decoration-color .2s}
+.meny a:hover,.meny a[aria-current]{text-decoration-color:currentColor}
 .menyknapp{display:none}
 
 /* start: gitarren ligger tvärs över skärmen */
@@ -141,7 +144,7 @@ h2{font-size:clamp(36px,4.2vw,64px)}
 @media(max-width:760px){
   html{scroll-padding-top:64px}
   .topp,.topp.fast{height:72px}
-  .topp .logga{height:46px}
+  .topp .logga{font-size:46px}
   .menyknapp{display:block;min-width:48px;height:48px;border:0;background:none;color:inherit;font:500 17px/1 "Instrument Sans",system-ui,sans-serif;text-align:right;cursor:pointer}
   .meny{position:fixed;inset:0;height:100dvh;flex-direction:column;align-items:flex-start;gap:0;padding:112px var(--kant) 40px;background:var(--sand);font-size:32px;font-weight:500;letter-spacing:-.025em;line-height:1.2;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
   .meny.oppen{visibility:visible;opacity:1}
@@ -172,7 +175,7 @@ h2{font-size:clamp(36px,4.2vw,64px)}
 <body>
 
 <header class="topp">
-  <a class="logga" href="#" aria-label="Gitarrfix"></a>
+  <a class="logga" href="#" aria-label="Gitarrfix"><span aria-hidden="true">&#xE000;</span></a>
   <button class="menyknapp" aria-expanded="false" aria-controls="meny">Meny</button>
   <nav class="meny" id="meny">
     <a href="#">Hem</a>
